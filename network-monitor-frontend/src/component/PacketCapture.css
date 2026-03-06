@@ -1,0 +1,836 @@
+/* PacketCapture.css - 抓包分析组件样式 */
+
+/* ========== 容器 ========== */
+.packet-capture-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+}
+
+/* ========== 控制栏 ========== */
+.capture-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border-radius: 12px;
+  border: 1px solid #334155;
+  flex-wrap: wrap;
+}
+
+.control-left,
+.control-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-center {
+  flex: 1;
+  max-width: 600px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* 网卡选择下拉框 */
+.interface-select {
+  padding: 8px 12px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 14px;
+  min-width: 200px;
+  cursor: pointer;
+  outline: none;
+}
+
+.interface-select:hover:not(:disabled) {
+  border-color: #3b82f6;
+}
+
+.interface-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.interface-select option {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+
+.filter-input-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.filter-input-group svg {
+  color: #64748b;
+}
+
+.filter-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #e2e8f0;
+  font-size: 14px;
+  outline: none;
+}
+
+.filter-input::placeholder {
+  color: #64748b;
+}
+
+.filter-input:disabled {
+  opacity: 0.5;
+}
+
+/* 抓包数量输入框 */
+.count-input-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.count-label {
+  color: #94a3b8;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.count-input {
+  width: 80px;
+  background: transparent;
+  border: none;
+  color: #e2e8f0;
+  font-size: 14px;
+  outline: none;
+  text-align: center;
+}
+
+.count-input:disabled {
+  opacity: 0.5;
+}
+
+.count-hint {
+  color: #64748b;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.capture-stats {
+  display: flex;
+  gap: 16px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+/* ========== 按钮样式 ========== */
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-green {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+}
+
+.btn-green:hover:not(:disabled) {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+.btn-red {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+}
+
+.btn-red:hover:not(:disabled) {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+.btn-yellow {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+}
+
+.btn-gray {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+.btn-gray:hover:not(:disabled) {
+  background: #475569;
+}
+
+/* ========== 子标签导航 ========== */
+.sub-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px;
+  background: #1e293b;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.sub-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: #94a3b8;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.sub-tab:hover {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+.sub-tab.active {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+}
+
+/* ========== 内容区域 ========== */
+.content-area {
+  flex: 1;
+  min-height: 0;
+}
+
+/* ========== 实时包列表 ========== */
+.packet-list-container {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 340px);
+  min-height: 400px;
+  background: #1e293b;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  overflow: hidden;
+}
+
+.packet-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #0f172a;
+  border-bottom: 1px solid #334155;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 6px 12px;
+  width: 300px;
+}
+
+.search-box svg {
+  color: #64748b;
+}
+
+.search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #e2e8f0;
+  font-size: 13px;
+  outline: none;
+}
+
+.list-options {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.auto-scroll-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #94a3b8;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.auto-scroll-toggle input {
+  cursor: pointer;
+}
+
+.packet-count {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.packet-table-wrapper {
+  flex: 1;
+  overflow: auto;
+}
+
+.packet-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.packet-table thead {
+  position: sticky;
+  top: 0;
+  background: #0f172a;
+  z-index: 10;
+}
+
+.packet-table th {
+  padding: 10px 8px;
+  text-align: left;
+  color: #94a3b8;
+  font-weight: 600;
+  border-bottom: 1px solid #334155;
+  white-space: nowrap;
+}
+
+.packet-table td {
+  padding: 8px;
+  color: #e2e8f0;
+  border-bottom: 1px solid #1e293b;
+  white-space: nowrap;
+}
+
+.packet-row {
+  transition: background 0.15s;
+  cursor: pointer;
+}
+
+.packet-row:hover {
+  background: #334155;
+}
+
+.packet-row.selected {
+  background: #1e40af;
+}
+
+/* 协议行颜色 */
+.packet-row.protocol-tcp { border-left: 3px solid #3b82f6; }
+.packet-row.protocol-udp { border-left: 3px solid #10b981; }
+.packet-row.protocol-icmp { border-left: 3px solid #f59e0b; }
+.packet-row.protocol-dns { border-left: 3px solid #a855f7; }
+.packet-row.protocol-http { border-left: 3px solid #ef4444; }
+.packet-row.protocol-https { border-left: 3px solid #06b6d4; }
+.packet-row.protocol-arp { border-left: 3px solid #84cc16; }
+
+.protocol-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.info-cell {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #94a3b8;
+}
+
+/* ========== 包详情面板 ========== */
+.packet-detail-panel {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 350px;
+  height: 100%;
+  background: #0f172a;
+  border-left: 1px solid #334155;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid #334155;
+}
+
+.detail-header h3 {
+  color: #e2e8f0;
+  font-size: 16px;
+  margin: 0;
+}
+
+.close-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #334155;
+  border: none;
+  border-radius: 6px;
+  color: #94a3b8;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  background: #475569;
+  color: #e2e8f0;
+}
+
+.detail-content {
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.detail-row {
+  display: flex;
+  margin-bottom: 12px;
+}
+
+.detail-label {
+  width: 80px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.detail-value {
+  flex: 1;
+  color: #e2e8f0;
+  font-size: 13px;
+  word-break: break-all;
+}
+
+/* ========== 图表卡片 ========== */
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.chart-card {
+  background: #1e293b;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  padding: 20px;
+}
+
+.chart-card.full-width {
+  grid-column: 1 / -1;
+}
+
+.chart-title {
+  color: #e2e8f0;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+}
+
+.empty-chart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: #64748b;
+}
+
+.empty-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px;
+  color: #64748b;
+}
+
+.empty-message svg {
+  opacity: 0.5;
+}
+
+.empty-message.small {
+  padding: 20px;
+  font-size: 13px;
+}
+
+/* ========== 协议统计列表 ========== */
+.protocol-stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.protocol-stat-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.stat-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100px;
+}
+
+.color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.proto-name {
+  color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.stat-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.proto-count {
+  color: #e2e8f0;
+  font-size: 14px;
+  min-width: 60px;
+  text-align: right;
+}
+
+.proto-percent {
+  color: #64748b;
+  font-size: 13px;
+  min-width: 50px;
+  text-align: right;
+}
+
+.stat-bar {
+  width: 100%;
+  height: 4px;
+  background: #334155;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+
+/* ========== 数据表格 ========== */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table th {
+  padding: 12px 10px;
+  text-align: left;
+  color: #94a3b8;
+  font-weight: 600;
+  border-bottom: 1px solid #334155;
+  background: #0f172a;
+}
+
+.data-table td {
+  padding: 10px;
+  color: #e2e8f0;
+  border-bottom: 1px solid #1e293b;
+}
+
+.data-table td.ip-cell {
+  font-family: 'Consolas', 'Monaco', monospace;
+  color: #60a5fa;
+}
+
+.data-table td.ip-cell.center {
+  text-align: center;
+}
+
+.data-table td.green {
+  color: #10b981;
+}
+
+.data-table td.blue {
+  color: #3b82f6;
+}
+
+.data-table td.rank {
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+.host-table-wrapper,
+.session-table-wrapper,
+.dns-table-wrapper {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+/* ========== 会话表格 ========== */
+.sessions-table th,
+.sessions-table td {
+  text-align: center;
+}
+
+.sessions-table td:nth-child(2),
+.sessions-table td:nth-child(4) {
+  text-align: left;
+}
+
+/* ========== DNS 表格 ========== */
+.domain-cell {
+  font-family: 'Consolas', 'Monaco', monospace;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.percent-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.percent-bar {
+  height: 8px;
+  background: linear-gradient(90deg, #a855f7 0%, #7c3aed 100%);
+  border-radius: 4px;
+  max-width: 200px;
+}
+
+.percent-text {
+  color: #94a3b8;
+  font-size: 12px;
+  min-width: 45px;
+}
+
+/* ========== 应用分析 ========== */
+.app-analysis-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.app-stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.app-stat-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #334155;
+}
+
+.app-stat-item:last-child {
+  border-bottom: none;
+}
+
+.app-name {
+  flex: 1;
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.app-count {
+  color: #e2e8f0;
+  font-size: 14px;
+  min-width: 60px;
+  text-align: right;
+}
+
+.app-percent {
+  color: #64748b;
+  font-size: 13px;
+  min-width: 50px;
+  text-align: right;
+}
+
+/* ========== HTTP/TLS Host 列表 ========== */
+.host-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.host-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #0f172a;
+  border-radius: 8px;
+}
+
+.host-rank {
+  color: #f59e0b;
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 30px;
+}
+
+.host-name {
+  flex: 1;
+  color: #60a5fa;
+  font-size: 13px;
+  font-family: 'Consolas', 'Monaco', monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.host-count {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+/* ========== DNS 分析 ========== */
+.dns-analysis-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ========== 响应式调整 ========== */
+@media (max-width: 1200px) {
+  .analysis-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .capture-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .control-center {
+    max-width: none;
+    order: -1;
+  }
+  
+  .control-left,
+  .control-right {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .sub-tabs {
+    flex-wrap: wrap;
+  }
+  
+  .search-box {
+    width: 100%;
+  }
+  
+  .packet-list-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .list-options {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* ========== 滚动条样式 ========== */
+.packet-table-wrapper::-webkit-scrollbar,
+.host-table-wrapper::-webkit-scrollbar,
+.session-table-wrapper::-webkit-scrollbar,
+.dns-table-wrapper::-webkit-scrollbar,
+.host-list::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.packet-table-wrapper::-webkit-scrollbar-track,
+.host-table-wrapper::-webkit-scrollbar-track,
+.session-table-wrapper::-webkit-scrollbar-track,
+.dns-table-wrapper::-webkit-scrollbar-track,
+.host-list::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+.packet-table-wrapper::-webkit-scrollbar-thumb,
+.host-table-wrapper::-webkit-scrollbar-thumb,
+.session-table-wrapper::-webkit-scrollbar-thumb,
+.dns-table-wrapper::-webkit-scrollbar-thumb,
+.host-list::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 4px;
+}
+
+.packet-table-wrapper::-webkit-scrollbar-thumb:hover,
+.host-table-wrapper::-webkit-scrollbar-thumb:hover,
+.session-table-wrapper::-webkit-scrollbar-thumb:hover,
+.dns-table-wrapper::-webkit-scrollbar-thumb:hover,
+.host-list::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* ========== 动画 ========== */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.capturing-indicator {
+  animation: pulse 1.5s infinite;
+}
